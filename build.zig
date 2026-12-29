@@ -4,7 +4,7 @@ pub fn build(b: *std.Build) void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
 
-    const root = b.createModule(.{
+    const root = b.addModule("enki_ts", .{
         .target = target,
         .optimize = optimize,
         .root_source_file = b.path("src/root.zig"),
