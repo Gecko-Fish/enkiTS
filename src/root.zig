@@ -36,4 +36,7 @@ test "ref all decls" {
     std.testing.refAllDecls(TaskScheduler);
     std.testing.refAllDecls(TaskSchedulerConfig);
     std.testing.refAllDecls(TaskSet);
+
+    const scheduler = NewTaskScheduler();
+    _ = scheduler;
 }
