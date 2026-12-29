@@ -1,0 +1,17 @@
+.{
+    .name = .enkiTS,
+    .version = "0.0.1",
+    .dependencies = .{
+        .enkiTS = .{
+            .url = "git+https://github.com/dougbinks/enkiTS.git#c947c2c4acfc1af535a28ab0bc9af0081242305c",
+            .hash = "enkiTS-1.11.0-SlhBp09-AgCWKs42UwQxqgt5Hn-bb79xBW7cygzoRzkL",
+        },
+    },
+    .minimum_zig_version = "0.17.1",
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "src",
+    },
+    .fingerprint = 0x486deed5bd026ab9,
+}
