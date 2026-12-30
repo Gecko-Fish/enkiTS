@@ -69,9 +69,8 @@ pub const CustomAllocator = struct {
 };
 
 pub const Dependency = opaque {
-    /// TODO optional/non optional signature guessed
-    pub fn set(self: *Dependency, dependency_task: *Completable, on_completion_task: ?*Completable) void {
-        c.struct_enkiDependency.enkiSetDependency(@ptrCast(self), @ptrCast(dependency_task), co(c.enkiCompletable, on_completion_task));
+    pub fn set(self: *Dependency, dependency_task: *Completable, on_completion_task: *Completable) void {
+        c.struct_enkiDependency.enkiSetDependency(@ptrCast(self), @ptrCast(dependency_task), @ptrCast(on_completion_task));
     }
 };
 
@@ -85,7 +84,7 @@ pub const PinnedTask = opaque {
     pub fn getParams(self: *PinnedTask) Params {
         return c.struct_enkiPinnedTask.enkiGetParamsPinnedTask(@ptrCast(self));
     }
-    pub fn setArgs(self: *PinnedTask, args: ?*anyopaque) void {
+    pub fn setArgs(self: *PinnedTask, args: *anyopaque) void {
         c.struct_enkiPinnedTask.enkiSetArgsPinnedTask(@ptrCast(self), args);
     }
     pub fn setParams(self: *PinnedTask, params: Params) void {
@@ -106,7 +105,7 @@ pub const TaskSet = opaque {
     pub fn getParams(self: *TaskSet) Params {
         return c.struct_enkiTaskSet.enkiGetParamsTaskSet(@ptrCast(self));
     }
-    pub fn setArgs(self: *TaskSet, args: ?*anyopaque) void {
+    pub fn setArgs(self: *TaskSet, args: *anyopaque) void {
         c.struct_enkiTaskSet.enkiSetArgsTaskSet(@ptrCast(self), args);
     }
     pub fn setParams(self: *TaskSet, params: Params) void {
@@ -173,13 +172,14 @@ pub const TaskScheduler = opaque {
     pub fn getThreadNum(self: *TaskScheduler) u32 {
         return c.enkiGetThreadNum(@ptrCast(self));
     }
-    /// TODO this int is probably code for something consider if error or thread num
-    pub fn registerExternalTaskThread(self: *TaskScheduler) i32 {
-        return @intCast(c.enkiRegisterExternalTaskThread(@ptrCast(self)));
+    /// True on success
+    pub fn registerExternalTaskThread(self: *TaskScheduler) bool {
+        return c.enkiRegisterExternalTaskThread(@ptrCast(self)) == 1;
     }
-    /// Register the external thread by its number
-    pub fn registerExternalTaskThreadNum(self: *TaskScheduler, thread_num: u32) i32 {
-        return @intCast(c.enkiRegisterExternalTaskThreadNum(@ptrCast(self), thread_num));
+    /// Register an external thread by its number.
+    /// True on success
+    pub fn registerExternalTaskThreadNum(self: *TaskScheduler, thread_num: u32) bool {
+        return c.enkiRegisterExternalTaskThreadNum(@ptrCast(self), thread_num) == 1;
     }
     pub fn deRegisterExternalTaskThread(self: *TaskScheduler) void {
         c.enkiDeRegisterExternalTaskThread(@ptrCast(self));
@@ -198,10 +198,10 @@ pub const TaskScheduler = opaque {
     pub fn addTaskSet(self: *TaskScheduler, taskSet: *TaskSet) void {
         c.enkiAddTaskSet(@ptrCast(self), @ptrCast(taskSet));
     }
-    pub fn addTaskSetArgs(self: *TaskScheduler, taskSet: *TaskSet, args: ?*anyopaque, set_size: u32) void {
+    pub fn addTaskSetArgs(self: *TaskScheduler, taskSet: *TaskSet, args: *anyopaque, set_size: u32) void {
         c.enkiAddTaskSetArgs(@ptrCast(self), @ptrCast(taskSet), args, set_size);
     }
-    pub fn setMinRange(self: *TaskScheduler, taskSet: *TaskSet, args: ?*anyopaque, set_size: u32, min_range: u32) void {
+    pub fn setMinRange(self: *TaskScheduler, taskSet: *TaskSet, args: *anyopaque, set_size: u32, min_range: u32) void {
         c.enkiAddTaskSetMinRange(@ptrCast(self), @ptrCast(taskSet), args, set_size, min_range);
     }
     pub fn isTaskSetComplete(self: *TaskScheduler, taskSet: *TaskSet) bool {
@@ -224,11 +224,9 @@ pub const TaskScheduler = opaque {
     pub fn addPinnedTask(self: *TaskScheduler, pinnedTask: *PinnedTask) void {
         c.enkiAddPinnedTask(@ptrCast(self), @ptrCast(pinnedTask));
     }
-    // TODO this is just adding and also with settings {
-    pub fn addPinnedTaskArgs(self: *TaskScheduler, pinnedTask: *PinnedTask, args: ?*anyopaque) void {
+    pub fn addPinnedTaskArgs(self: *TaskScheduler, pinnedTask: *PinnedTask, args: *anyopaque) void {
         c.enkiAddPinnedTaskArgs(@ptrCast(self), @ptrCast(pinnedTask), args);
     }
-    //}
     pub fn runPinnedTasks(self: *TaskScheduler) void {
         c.enkiRunPinnedTasks(@ptrCast(self));
     }
