@@ -9,7 +9,7 @@ fn isConst(T: type) bool {
     };
 }
 
-/// An unexpected null value surfaced where null from C may be sanding in for an error.
+/// An unexpected null value surfaced where null from C where it is standing in for an error.
 const NullError = error.ClibNull;
 /// Cast pointer and error on null
 fn cen(comptime T: type, ptr: anytype) !(if (isConst(@TypeOf(ptr))) *const T else *T) {
@@ -28,6 +28,9 @@ fn co(comptime T: type, ptr: anytype) if (isConst(@TypeOf(ptr))) ?*const T else 
 fn cso(ptr: anytype) if (isConst(@TypeOf(ptr))) ?[]const std.meta.Elem(@TypeOf(ptr)) else ?[]std.meta.Elem(@TypeOf(ptr)) {
     return if (ptr) |ptr_| std.mem.span(ptr_) else null;
 }
+
+/// Represents all other non-enkiTS threads which have not been registered
+pub const NO_THREAD_NUM = c.ENKI_NO_THREAD_NUM;
 
 pub const Completable = c.struct_enkiCompletable;
 pub const CompletionAction = opaque {
